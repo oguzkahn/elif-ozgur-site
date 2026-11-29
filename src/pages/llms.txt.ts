@@ -23,6 +23,7 @@ export const GET: APIRoute = () => {
 - Unvan: Klinik Psikolog
 - Konum: ${iletisim.adres}
 - Görüşme biçimi: Yüz yüze (Serdivan, Sakarya) ve online
+- Hizmet bölgesi: Serdivan, Adapazarı, Erenler, Arifiye ve Sakarya geneli (yüz yüze); Türkiye geneli (online)
 - Çalışılan yaş grupları: Çocuk, ergen, yetişkin
 - Telefon: ${iletisim.telefonGorunen}
 - WhatsApp: https://wa.me/${iletisim.whatsapp.replace(/\D/g, "")}

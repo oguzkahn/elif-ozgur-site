@@ -169,6 +169,9 @@ content:
       - name: haritaLinki
         label: Google Maps Bağlantısı
         type: string
+      - name: konumAciklama
+        label: Konum Açıklaması (İletişim sayfası)
+        type: text
       - name: sayfaBasligi
         label: Sayfa Başlığı
         type: string

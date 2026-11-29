@@ -16,6 +16,17 @@ export const KISI_ID = `${SITE}/#elif-ozgur-onal`;
 export const ISLETME_ID = `${SITE}/#isletme`;
 export const WEBSITE_ID = `${SITE}/#website`;
 
+// Hizmet verilen bölge: yüz yüze görüşmeler için Serdivan ve çevresi,
+// online görüşmeler için tüm Türkiye.
+export const HIZMET_BOLGESI = [
+  { "@type": "City", name: "Serdivan" },
+  { "@type": "City", name: "Adapazarı" },
+  { "@type": "City", name: "Erenler" },
+  { "@type": "City", name: "Arifiye" },
+  { "@type": "AdministrativeArea", name: "Sakarya" },
+  { "@type": "Country", name: "Türkiye" },
+];
+
 export const tamUrl = (yol) => new URL(yol, SITE).href;
 
 const fotograf = tamUrl(gorseller.anaSayfaFotografi);
@@ -100,7 +111,7 @@ export const isletme = {
     "Sakarya Serdivan'da çocuk, ergen ve yetişkinlere yönelik yüz yüze ve online psikoterapi, ebeveyn danışmanlığı ve psikolojik değerlendirme.",
   url: `${SITE}/`,
   image: fotograf,
-  logo: tamUrl("/favicon.svg"),
+  logo: tamUrl("/icon-512.png"),
   telephone: iletisim.telefon,
   email: iletisim.email,
   address: adresParcala(iletisim.adres),
@@ -110,11 +121,7 @@ export const isletme = {
     latitude: KONUM.lat,
     longitude: KONUM.lng,
   },
-  areaServed: [
-    { "@type": "City", name: "Serdivan" },
-    { "@type": "City", name: "Sakarya" },
-    { "@type": "Country", name: "Türkiye" },
-  ],
+  areaServed: HIZMET_BOLGESI,
   founder: { "@id": KISI_ID },
   employee: { "@id": KISI_ID },
   knowsAbout: uzmanlikAlanlari,
