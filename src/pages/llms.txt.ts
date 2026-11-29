@@ -9,15 +9,7 @@ import {
   akademikEgitimler,
   meslekiEgitimler,
 } from "../data/egitimler-sabit.js";
-
-const alanDosyalari = import.meta.glob("../data/calisma-alanlari/*.json", {
-  eager: true,
-  import: "default",
-}) as Record<string, { baslik: string; aciklama: string; sira?: number; yayinda?: boolean }>;
-
-const alanlar = Object.values(alanDosyalari)
-  .filter((a) => a && a.baslik && a.yayinda !== false)
-  .sort((a, b) => Number(a.sira ?? 999) - Number(b.sira ?? 999));
+import { calismaAlanlari as alanlar } from "../data/calismaAlanlari.js";
 
 const SITE = "https://www.elifozgur.com";
 
@@ -41,7 +33,9 @@ export const GET: APIRoute = () => {
 
 ## Çalışma alanları
 
-${alanlar.map((a) => `- ${a.baslik}: ${a.aciklama}`).join("\n")}
+${alanlar
+  .map((a) => (a.url ? `- [${a.baslik}](${SITE}${a.url}): ${a.aciklama}` : `- ${a.baslik}: ${a.aciklama}`))
+  .join("\n")}
 
 ## Akademik eğitim
 
@@ -60,7 +54,7 @@ ${sss.sorular.map((s) => `### ${s.soru}\n\n${s.cevap}`).join("\n\n")}
 - [Ana Sayfa](${SITE}/): Genel tanıtım, görüşme seçenekleri ve iletişim
 - [Hakkımda](${SITE}/hakkimda/): Eğitim geçmişi ve mesleki yaklaşım
 - [Eğitimler ve Sertifikalar](${SITE}/egitimler-ve-sertifikalar/): Akademik eğitim, mesleki eğitimler, seminerler
-- [Çalışma Alanları](${SITE}/calisma-alanlari/): Bireysel terapi, ebeveyn danışmanlığı, psikolojik değerlendirme
+- [Çalışma Alanları](${SITE}/calisma-alanlari/): ${alanlar.map((a) => a.baslik).join(", ")}
 - [İletişim](${SITE}/iletisim/): Adres, telefon, WhatsApp, e-posta ve harita
 
 Son içerik güncellemesi: ${bilgiler.sonGuncelleme}

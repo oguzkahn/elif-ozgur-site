@@ -172,7 +172,9 @@ const harita = iletisim.haritaLinki;
 </html>
 
 <style>
-  :global(*) { box-sizing: border-box; }
+  :global(*) {
+    box-sizing: border-box;
+  }
 
   :global(body) {
     margin: 0;
@@ -181,54 +183,15 @@ const harita = iletisim.haritaLinki;
     font-family: Arial, sans-serif;
   }
 
-  :global(a) { color: inherit; }
+  :global(a) {
+    color: inherit;
+  }
 
   .container {
     max-width: 1160px;
     padding: 0 28px;
     margin: auto;
   }
-
-  .header {
-    background: #f8f6f1;
-    border-bottom: 1px solid #e5e9e1;
-    position: relative;
-    z-index: 10;
-  }
-
-  .header-inner {
-    min-height: 90px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-  }
-
-  .logo {
-    display: block;
-    width: auto;
-    max-width: 210px;
-    height: 62px;
-    object-fit: contain;
-  }
-
-  .desktop-nav {
-    display: flex;
-    gap: 28px;
-    align-items: center;
-  }
-
-  .desktop-nav a {
-    font-size: 13px;
-    text-decoration: none;
-  }
-
-  .desktop-nav a:hover,
-  .desktop-nav a[aria-current] {
-    color: #648a77;
-  }
-
-  .mobile-menu { display: none; }
 
   .page-heading {
     background: #eaece4;
@@ -242,7 +205,9 @@ const harita = iletisim.haritaLinki;
     letter-spacing: 3px;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: Georgia, serif;
     font-weight: normal;
   }
@@ -252,7 +217,8 @@ const harita = iletisim.haritaLinki;
     margin: 20px 0;
   }
 
-  h1 span, h2 span {
+  h1 span,
+  h2 span {
     color: #86a590;
   }
 
@@ -353,7 +319,6 @@ const harita = iletisim.haritaLinki;
     text-decoration: none;
   }
 
-
   .disclaimer {
     padding: 35px 0;
     font-size: 12px;
@@ -361,56 +326,7 @@ const harita = iletisim.haritaLinki;
     line-height: 1.8;
   }
 
-  footer {
-    padding: 35px 0;
-    background: #eaece4;
-  }
-
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    font-size: 12px;
-    color: #758177;
-  }
-
-  .footer-inner strong {
-    font-family: Georgia, serif;
-    font-size: 18px;
-    font-weight: normal;
-  }
-
   @media (max-width: 850px) {
-    .desktop-nav { display: none; }
-
-    .mobile-menu { display: block; }
-
-    .mobile-menu summary {
-      cursor: pointer;
-      list-style: none;
-      color: #355b4b;
-      font-size: 14px;
-    }
-
-    .mobile-menu nav {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #f8f6f1;
-      display: flex;
-      flex-direction: column;
-      padding: 18px 28px;
-      box-shadow: 0 12px 25px rgba(0,0,0,0.08);
-    }
-
-    .mobile-menu nav a {
-      padding: 13px 0;
-      text-decoration: none;
-      border-bottom: 1px solid #e4e8e1;
-    }
-
     .contact-grid {
       grid-template-columns: 1fr;
     }
@@ -419,16 +335,11 @@ const harita = iletisim.haritaLinki;
       grid-template-columns: 1fr;
       gap: 35px;
     }
+
   }
-
   @media (max-width: 560px) {
-    .container { padding: 0 20px; }
-
-    .header-inner { min-height: 75px; }
-
-    .logo {
-      max-width: 175px;
-      height: 54px;
+    .container {
+      padding: 0 20px;
     }
 
     .page-heading {
@@ -447,14 +358,7 @@ const harita = iletisim.haritaLinki;
       padding: 65px 0;
     }
 
-    .footer-inner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
   }
-
-  
-/* GÖRÜŞME ODASI FOTOĞRAFI — sade, çerçevesiz, kırpılmadan */
   .office-photo {
     width: 100%;
     min-width: 0;
@@ -478,12 +382,12 @@ const harita = iletisim.haritaLinki;
     .office-photo img {
       max-height: 460px;
     }
-  }
 
+  }
   @media (max-width: 560px) {
     .office-photo img {
       max-height: 420px;
     }
-  }
 
+  }
 </style>

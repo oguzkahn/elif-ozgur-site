@@ -35,41 +35,31 @@ content:
         label: Sitede Göster
         type: boolean
         default: true
-
-  - name: sertifikalar
-    label: Sertifikalar
-    type: collection
-    path: src/data/sertifikalar
-    format: json
-    filename: "{primary}.json"
-    fields:
-      - name: ad
-        label: Sertifika Adı
+      - name: seoBaslik
+        label: Google Başlığı (sayfa sekmesi)
         type: string
-        required: true
-      - name: kurum
-        label: Eğitimi Veren Kurum
-        type: string
-      - name: yil
-        label: Eğitim Yılı
-        type: string
-      - name: sure
-        label: Eğitim Süresi
-        type: string
-      - name: aciklama
-        label: Açıklama
+      - name: seoAciklama
+        label: Google Açıklaması
         type: text
-      - name: gorsel
-        label: Sertifika Görseli
-        type: image
-      - name: belge
-        label: PDF Belgesi
-        type: file
-        options:
-          categories: [document]
-    view:
-      primary: ad
-      fields: [ad, kurum, yil]
+      - name: icerik
+        label: Sayfa İçeriği (boş satırla paragraf, "## " ile ara başlık)
+        type: text
+      - name: sss
+        label: Sık Sorulan Sorular
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{soru}"
+        fields:
+          - name: soru
+            label: Soru
+            type: string
+            required: true
+          - name: cevap
+            label: Cevap
+            type: text
+            required: true
 
   - name: gorusme_metinleri
     label: Görüşme Metinleri
@@ -185,53 +175,6 @@ content:
       - name: sayfaAciklamasi
         label: Sayfa Açıklaması
         type: text
-
-  - name: egitim_icerikleri
-    label: Mesleki Eğitimler ve Seminerler
-    type: file
-    path: src/data/egitim-icerikleri.json
-    format: json
-    operations:
-      delete: false
-    fields:
-      - name: akademikEgitimler
-        label: Akademik Eğitimler
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{baslik}"
-        fields:
-          - name: baslik
-            label: Eğitim Derecesi
-            type: string
-            required: true
-          - name: kurum
-            label: Üniversite
-            type: string
-            required: true
-          - name: aciklama
-            label: Açıklama
-            type: text
-      - name: meslekiEgitimler
-        label: Mesleki Eğitimler
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{ad}"
-        fields:
-          - name: ad
-            label: Eğitim Adı
-            type: string
-            required: true
-          - name: veren
-            label: Eğitimi Veren Kişi / Kurum
-            type: string
-      - name: seminerler
-        label: Eğitim ve Seminerler
-        type: string
-        list: true
 
   - name: seo_ayarlari
     label: SEO Ayarları

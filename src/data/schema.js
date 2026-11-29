@@ -7,6 +7,7 @@ import iletisim from "./iletisim.json";
 import bilgiler from "./site-bilgileri.json";
 import gorseller from "./gorseller.json";
 import { akademikEgitimler, meslekiEgitimler } from "./egitimler-sabit.js";
+import { calismaAlanlari } from "./calismaAlanlari.js";
 
 export const SITE = "https://www.elifozgur.com";
 export const SITE_ADI = "Klinik Psikolog Elif Özgür Önal";
@@ -19,6 +20,15 @@ export const tamUrl = (yol) => new URL(yol, SITE).href;
 
 const fotograf = tamUrl(gorseller.anaSayfaFotografi);
 const sameAs = [bilgiler.instagram, bilgiler.doktorsitesi].filter(Boolean);
+
+// Google Haritalar'daki işletme kaydının konumu ve adresi.
+export const KONUM = { lat: 40.7752531, lng: 30.379804 };
+export const HARITA_KAYDI = "https://maps.google.com/?cid=5742752290023437073";
+
+export const sonGuncellemeISO = (() => {
+  const [g, a, y] = (bilgiler.sonGuncelleme || "").split(".");
+  return y ? `${y}-${a}-${g}` : undefined;
+})();
 
 // "Arabacıalanı, Eski Kazım Paşa Cd. No:45 D:102, 54050 Serdivan/Sakarya"
 // biçimindeki adresi Google'ın beklediği parçalara ayırır.
@@ -94,7 +104,12 @@ export const isletme = {
   telephone: iletisim.telefon,
   email: iletisim.email,
   address: adresParcala(iletisim.adres),
-  hasMap: iletisim.haritaLinki,
+  hasMap: HARITA_KAYDI,
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: KONUM.lat,
+    longitude: KONUM.lng,
+  },
   areaServed: [
     { "@type": "City", name: "Serdivan" },
     { "@type": "City", name: "Sakarya" },
@@ -103,14 +118,12 @@ export const isletme = {
   founder: { "@id": KISI_ID },
   employee: { "@id": KISI_ID },
   knowsAbout: uzmanlikAlanlari,
-  availableService: [
-    "Bireysel Terapi",
-    "Çocuk ve Ergen Terapisi",
-    "Ebeveyn Danışmanlığı",
-    "Psikolojik Değerlendirme",
-    "Yüz Yüze Terapi",
-    "Online Terapi",
-  ].map((name) => ({ "@type": "MedicalTherapy", name })),
+  availableService: calismaAlanlari.map((alan) => ({
+    "@type": "MedicalTherapy",
+    name: alan.baslik,
+    description: alan.aciklama,
+    ...(alan.url && { url: tamUrl(alan.url) }),
+  })),
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Randevu ve bilgi",
@@ -118,7 +131,7 @@ export const isletme = {
     email: iletisim.email,
     availableLanguage: "Turkish",
   },
-  sameAs,
+  sameAs: [...sameAs, HARITA_KAYDI],
 };
 
 export const website = {

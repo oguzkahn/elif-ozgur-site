@@ -11,6 +11,8 @@ import {
   website,
   breadcrumb,
   tamUrl,
+  KONUM,
+  sonGuncellemeISO,
 } from "../data/schema.js";
 
 interface Props {
@@ -48,6 +50,7 @@ const sayfa = {
   about: { "@id": KISI_ID },
   ...(sayfaTuru === "ProfilePage" && { mainEntity: { "@id": KISI_ID } }),
   primaryImageOfPage: gorsel,
+  ...(sonGuncellemeISO && { dateModified: sonGuncellemeISO }),
   ...(yol.length > 1 && { breadcrumb: breadcrumb(yol) }),
 };
 
@@ -69,6 +72,8 @@ const graf = {
 <meta name="author" content="Elif Özgür Önal" />
 <meta name="geo.region" content="TR-54" />
 <meta name="geo.placename" content="Serdivan, Sakarya" />
+<meta name="geo.position" content={`${KONUM.lat};${KONUM.lng}`} />
+<meta name="ICBM" content={`${KONUM.lat}, ${KONUM.lng}`} />
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="tr_TR" />

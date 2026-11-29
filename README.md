@@ -1,43 +1,22 @@
-# Astro Starter Kit: Minimal
+# elifozgur.com
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Klinik Psikolog Elif Özgür Önal'ın web sitesi. [Astro](https://astro.build) ile yapılmış statik bir sitedir; Cloudflare üzerinden yayınlanır ve içerikler [Pages CMS](https://pagescms.org) ile düzenlenir (`.pages.yml`).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Komutlar
 
-## 🚀 Project Structure
+| Komut             | Açıklama                                   |
+| ----------------- | ------------------------------------------ |
+| `npm install`     | Bağımlılıkları kurar                       |
+| `npm run dev`     | Yerel geliştirme sunucusu (`localhost:4321`) |
+| `npm run build`   | Siteyi `dist/` klasörüne derler            |
+| `npm run preview` | Derlenen siteyi yerelde önizler            |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Yapı
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/pages/` – Sayfalar. `calisma-alanlari/[alan].astro` her çalışma alanı için ayrı sayfa üretir.
+- `src/components/` – Header, Footer, SEO etiketleri (`SEOHead.astro`), SSS ve görüşme seçenekleri.
+- `src/data/` – CMS'ten düzenlenen içerikler (JSON) ve `schema.js` (Google için yapılandırılmış veri).
+  - `calisma-alanlari/*.json` – Her çalışma alanı. `icerik` alanı doluysa `/calisma-alanlari/<dosya-adı>/` sayfası oluşur.
+  - `egitimler-sabit.js` – Eğitimler sayfasının içeriği (CMS'ten değil, koddan düzenlenir).
+- `src/pages/llms.txt.ts` – Yapay zekâ sistemleri için `/llms.txt` özetini site verilerinden üretir.
+- `public/` – Görseller (`uploads/`), `robots.txt`, `_headers`, favicon ve Google doğrulama dosyası.

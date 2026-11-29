@@ -1,6 +1,15 @@
 {
   "baslik": "Psikolojik Değerlendirme",
-  "aciklama": "İhtiyaca ve uygulama yetkinliğine göre seçilen psikolojik, gelişimsel ve bilişsel değerlendirme araçları.",
   "sira": 3,
-  "yayinda": true
+  "yayinda": true,
+  "aciklama": "İhtiyaca ve uygulama yetkinliğine göre seçilen psikolojik, gelişimsel ve bilişsel değerlendirme araçları.",
+  "seoBaslik": "Psikolojik Değerlendirme ve Çocuk Testleri Sakarya | Elif Özgür Önal",
+  "seoAciklama": "Sakarya Serdivan'da çocuk ve ergenlere yönelik psikolojik, gelişimsel ve bilişsel değerlendirme. CAS ve Denver II gibi araçlar ihtiyaca göre uygulanır.",
+  "icerik": "Psikolojik değerlendirme; kişinin duygusal, gelişimsel ve bilişsel özelliklerini daha iyi anlamak için görüşme, gözlem ve standart değerlendirme araçlarının birlikte kullanıldığı bir süreçtir.\n\n## Hangi araçlar kullanılır?\n\nKullanılacak araçlar başvuru nedenine ve kişinin yaşına göre seçilir. Bu araçlar arasında CAS (Bilişsel Değerlendirme Sistemi), Denver II Gelişimsel Tarama Testi ve çeşitli çocuk testleri yer alabilir. Her araç yalnızca uygulama eğitimi alınmış olan ve ihtiyaca uygun olduğu durumlarda kullanılır.\n\n## Süreç nasıl ilerler?\n\nÖnce ebeveynlerle ya da danışanla bir ön görüşme yapılarak değerlendirmenin amacı belirlenir. Ardından uygun araçlar uygulanır ve sonuçlar bir bilgilendirme görüşmesinde paylaşılır. Değerlendirme sonuçları, gerekirse terapi sürecinin planlanmasına da yol gösterir.",
+  "sss": [
+    {
+      "soru": "Değerlendirme sonuçları ne zaman paylaşılır?",
+      "cevap": "Sonuçlar, uygulamaların tamamlanmasının ardından planlanan bir bilgilendirme görüşmesinde ayrıntılı olarak paylaşılır."
+    }
+  ]
 }
