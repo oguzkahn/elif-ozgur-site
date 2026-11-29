@@ -10,7 +10,7 @@ import {
   calismaAlanlari,
   icerikBloklari,
 } from "../../data/calismaAlanlari.js";
-import { ISLETME_ID, tamUrl, sssSemasi } from "../../data/schema.js";
+import { ISLETME_ID, HIZMET_BOLGESI, tamUrl, sssSemasi } from "../../data/schema.js";
 
 export function getStaticPaths() {
   return calismaAlanlari
@@ -33,10 +33,7 @@ const hizmet = {
   serviceType: alan.baslik,
   url: tamUrl(alan.url),
   provider: { "@id": ISLETME_ID },
-  areaServed: [
-    { "@type": "City", name: "Serdivan" },
-    { "@type": "City", name: "Sakarya" },
-  ],
+  areaServed: HIZMET_BOLGESI,
   availableChannel: {
     "@type": "ServiceChannel",
     serviceLocation: { "@id": ISLETME_ID },
