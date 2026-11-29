@@ -1,0 +1,30 @@
+# Site her güncellendiğinde (main dalına push) Bing, Yandex ve diğer
+# IndexNow destekleyen arama motorlarına sayfaların değiştiğini bildirir.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cloudflare yayınının tamamlanmasını bekle
+        run: sleep 300
+
+      - name: Site haritasındaki adresleri IndexNow'a gönder
+        env:
+          HOST: www.elifozgur.com
+          KEY: b19a19d69363b4116e6b5fdc09f1b7ab
+        run: |
+          set -euo pipefail
+          urls=$(curl -fsS "https://$HOST/sitemap-0.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//')
+          json=$(printf '%s\n' "$urls" | jq -R . | jq -s --arg host "$HOST" --arg key "$KEY" \
+            '{host: $host, key: $key, keyLocation: ("https://" + $host + "/" + $key + ".txt"), urlList: .}')
+          echo "$json"
+          code=$(curl -sS -o /dev/stderr -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$json")
+          echo "IndexNow yanıtı: $code"
+          [ "$code" = 200 ] || [ "$code" = 202 ]
