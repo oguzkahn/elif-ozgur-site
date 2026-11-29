@@ -15,5 +15,3 @@ https://elif-ozgur-onal-test.oguzkahn.workers.dev/*
 # Fotoğraflar
 /uploads/*
   Cache-Control: public, max-age=604800
-/images/*
-  Cache-Control: public, max-age=604800

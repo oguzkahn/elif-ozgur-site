@@ -23,27 +23,9 @@ import sss from "../data/sss.json";
 
 import { sssSemasi } from "../data/schema.js";
 
-const hizmetDosyalari = import.meta.glob(
-  "../data/calisma-alanlari/*.json",
-  {
-    eager: true,
-    import: "default"
-  }
-);
+import { calismaAlanlari } from "../data/calismaAlanlari.js";
 
-const hizmetler = Object.values(hizmetDosyalari)
-  .filter((alan) =>
-    alan &&
-    alan.baslik &&
-    alan.yayinda !== false
-  )
-  .sort((a, b) =>
-    Number(a.sira ?? 999) - Number(b.sira ?? 999)
-  )
-  .map((alan, index) => ({
-    ...alan,
-    no: String(index + 1).padStart(2, "0")
-  }));
+const hizmetler = calismaAlanlari;
 
 ---
 
@@ -141,7 +123,7 @@ const hizmetler = Object.values(hizmetDosyalari)
         <div class="container about-grid">
           <div>
             <span class="eyebrow">BENİ TANIYIN</span>
-            <h2>Hakkımda</h2>
+            <h2>{anasayfa.hakkimdaBaslik}</h2>
             <div class="short-rule"></div>
           </div>
 
@@ -192,7 +174,9 @@ const hizmetler = Object.values(hizmetDosyalari)
             {hizmetler.map((hizmet) => (
               <article class="service-card">
                 <span class="service-number">{hizmet.no}</span>
-                <h3>{hizmet.baslik}</h3>
+                <h3>
+                  {hizmet.url ? <a href={hizmet.url}>{hizmet.baslik}</a> : hizmet.baslik}
+                </h3>
                 <p>{hizmet.aciklama}</p>
                 <span class="service-line"></span>
               </article>
@@ -317,76 +301,12 @@ const hizmetler = Object.values(hizmetDosyalari)
     padding: 0 28px;
   }
 
-  .header {
-    background: rgba(248, 246, 241, 0.96);
-    border-bottom: 1px solid #e8e6df;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-
-  .header-inner, .brand, nav, .hero-actions,
-  .intro-inner, .section-heading, .banner-inner,
-  .footer-inner {
+  .hero-actions,
+  .intro-inner,
+  .section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .header-inner {
-    min-height: 92px;
-    gap: 20px;
-  }
-
-  .brand {
-    justify-content: flex-start;
-    gap: 13px;
-    text-decoration: none;
-  }
-
-  .brand-symbol {
-    font-family: Georgia, serif;
-    color: #527969;
-    font-size: 38px;
-    line-height: 1;
-  }
-
-  .brand-name {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .brand-name strong {
-    font-family: Georgia, serif;
-    font-size: 18px;
-    font-weight: normal;
-  }
-
-  .brand-name small {
-    font-size: 9px;
-    letter-spacing: 2.7px;
-    color: #77857d;
-  }
-
-  nav {
-    gap: 29px;
-  }
-
-  nav a {
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-  }
-
-  nav a:hover {
-    color: #648a77;
-  }
-
-  nav .nav-contact {
-    border: 1px solid #426a59;
-    border-radius: 4px;
-    padding: 13px 21px;
   }
 
   .hero {
@@ -394,7 +314,8 @@ const hizmetler = Object.values(hizmetDosyalari)
     overflow: hidden;
   }
 
-  .hero-grid, .about-grid {
+  .hero-grid,
+  .about-grid {
     display: grid;
     grid-template-columns: 1.08fr 0.92fr;
     gap: 70px;
@@ -412,11 +333,16 @@ const hizmetler = Object.values(hizmetDosyalari)
     color: #72917e;
   }
 
-  h1, h2, h3, p {
+  h1,
+  h2,
+  h3,
+  p {
     margin-top: 0;
   }
 
-  h1, h2, .about-content h3, .banner-inner h2 {
+  h1,
+  h2,
+  .about-content h3 {
     font-family: Georgia, "Times New Roman", serif;
     font-weight: normal;
   }
@@ -505,35 +431,6 @@ const hizmetler = Object.values(hizmetDosyalari)
     justify-content: center;
   }
 
-  .visual-ring {
-    border: 1px solid rgba(255,255,255,0.65);
-    border-radius: 50%;
-    position: absolute;
-    width: 420px;
-    height: 420px;
-  }
-
-  .ring-two {
-    width: 320px;
-    height: 320px;
-  }
-
-  .ring-three {
-    width: 225px;
-    height: 225px;
-  }
-
-  .hero-monogram {
-    font-family: Georgia, serif;
-    font-size: 130px;
-    font-style: italic;
-    color: #527563;
-    position: relative;
-    z-index: 1;
-    letter-spacing: -18px;
-    padding-right: 18px;
-  }
-
   .visual-caption {
     position: absolute;
     bottom: 35px;
@@ -590,10 +487,6 @@ const hizmetler = Object.values(hizmetDosyalari)
     font-size: clamp(36px, 4.2vw, 55px);
     line-height: 1.2;
     margin: 20px 0 30px;
-  }
-
-  .dot {
-    color: #8baa95;
   }
 
   .about-grid {
@@ -711,132 +604,13 @@ const hizmetler = Object.values(hizmetDosyalari)
     margin-top: 20px;
   }
 
-  .contact-banner {
-    background: #355b4b;
-    color: white;
-    padding: 78px 0;
-  }
-
-  .banner-inner {
-    gap: 35px;
-  }
-
-  .eyebrow-light {
-    color: #bed1c0;
-  }
-
-  .banner-inner h2 {
-    font-size: clamp(32px, 4vw, 48px);
-    margin: 15px 0;
-  }
-
-  .banner-inner p {
-    color: #d2dfd4;
-    max-width: 550px;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 0;
-  }
-
-  .button-light {
-    background: #f8f6f1;
-    color: #355b4b;
-    white-space: nowrap;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 45px;
-    margin-top: 48px;
-  }
-
-  .contact-item {
-    border-top: 1px solid #cad4ca;
-    padding-top: 23px;
-    min-width: 0;
-  }
-
-  .contact-label {
-    display: block;
-    color: #809486;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 17px;
-  }
-
-  .contact-item a, .contact-item p {
-    font-size: 15px;
-    line-height: 1.8;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-
-  .contact-item a:hover {
-    text-decoration: underline;
-  }
-
-  .contact-disclaimer {
-    margin: 65px 0 0;
-    color: #879187;
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  .footer {
-    background: #eaece4;
-    padding: 35px 0;
-  }
-
-  .footer-inner {
-    gap: 20px;
-  }
-
-  .footer-inner div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .footer-inner strong {
-    font-family: Georgia, serif;
-    font-size: 19px;
-    font-weight: normal;
-  }
-
-  .footer-inner span, .footer-inner p {
-    font-size: 11px;
-    color: #758177;
-    margin: 0;
-  }
-
   @media (max-width: 850px) {
-    .header-inner {
-      flex-direction: column;
-      padding-top: 17px;
-      padding-bottom: 17px;
-    }
-
-    nav {
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 13px 20px;
-    }
-
-    nav a {
-      font-size: 12px;
-    }
-
-    nav .nav-contact {
-      padding: 8px 12px;
-    }
-
     .hero {
       padding: 50px 0 65px;
     }
 
-    .hero-grid, .about-grid {
+    .hero-grid,
+    .about-grid {
       grid-template-columns: 1fr;
       gap: 40px;
     }
@@ -860,19 +634,10 @@ const hizmetler = Object.values(hizmetDosyalari)
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 25px;
-    }
   }
-
   @media (max-width: 560px) {
     .container {
       padding: 0 20px;
-    }
-
-    .brand-name strong {
-      font-size: 16px;
     }
 
     h1 {
@@ -886,10 +651,6 @@ const hizmetler = Object.values(hizmetDosyalari)
 
     .hero-visual {
       min-height: 360px;
-    }
-
-    .hero-monogram {
-      font-size: 100px;
     }
 
     .intro-inner {
@@ -906,7 +667,7 @@ const hizmetler = Object.values(hizmetDosyalari)
       height: 50px;
     }
 
-    .section-heading, .banner-inner {
+    .section-heading {
       flex-direction: column;
       align-items: flex-start;
     }
@@ -927,245 +688,162 @@ const hizmetler = Object.values(hizmetDosyalari)
       margin-bottom: 30px;
     }
 
-    .footer-inner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
   }
-
   @media (prefers-reduced-motion: reduce) {
     :global(html) {
       scroll-behavior: auto;
     }
 
-    .button, .service-card {
+    .button,
+    .service-card {
       transition: none;
     }
+
+  }
+  .hero-visual {
+    background: #dbe5dc;
+    isolation: isolate;
   }
 
-/* Gerçek logo */
-.brand-logo {
-  display: block;
-  width: auto;
-  max-width: 220px;
-  height: 64px;
-  object-fit: contain;
-}
-
-/* Profil fotoğrafı alanı */
-.hero-visual {
-  background: #dbe5dc;
-  isolation: isolate;
-}
-
-/* Elif'in fotoğrafı */
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
-}
-
-/* Fotoğrafın alt kısmındaki koyu geçiş */
-.hero-visual::after {
-  content: "";
-  position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(
+  .hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(
     to bottom,
     transparent,
     rgba(24, 43, 34, 0.65)
   );
-  pointer-events: none;
-}
-
-/* Fotoğraf üzerindeki isim */
-.visual-caption {
-  z-index: 2;
-  color: #ffffff;
-  border-top-color: rgba(255, 255, 255, 0.55);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-}
-
-/* Mobil görünüm */
-@media (max-width: 560px) {
-  .brand-logo {
-    height: 56px;
-    max-width: 190px;
-  }
-
-  .hero-visual {
-    min-height: 430px;
+    pointer-events: none;
   }
 
   .visual-caption {
-    bottom: 24px;
-    left: 22px;
-    right: 22px;
-  }
-}
-
-/* Mobil menü başlangıçta gizli */
-.mobile-menu {
-  display: none;
-}
-
-.mobile-menu summary {
-  cursor: pointer;
-  list-style: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: #355b4b;
-}
-
-.mobile-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.mobile-menu summary span {
-  font-size: 21px;
-  margin-left: 8px;
-}
-
-/* Tablet ve telefon */
-@media (max-width: 850px) {
-  .desktop-nav {
-    display: none;
+    z-index: 2;
+    color: #ffffff;
+    border-top-color: rgba(255, 255, 255, 0.55);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   }
 
-  .header-inner {
-    flex-direction: row;
-    justify-content: space-between;
-    min-height: 76px;
-    gap: 12px;
+  @media (max-width: 560px) {
+    .hero-visual {
+      min-height: 430px;
+    }
+
+    .visual-caption {
+      bottom: 24px;
+      left: 22px;
+      right: 22px;
+    }
+
+  }
+  .contact-description {
+    max-width: 650px;
+    color: #69796e;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 40px;
   }
 
-  .mobile-menu {
-    display: block;
-  }
-
-  .mobile-menu nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 15px 25px;
-    background: #f8f6f1;
-    border-bottom: 1px solid #e2e6df;
-    box-shadow: 0 15px 25px rgba(0,0,0,0.06);
-  }
-
-  .mobile-menu nav a {
-    padding: 14px 5px;
-    font-size: 14px;
-    text-decoration: none;
-    border-bottom: 1px solid #e9eae4;
-  }
-
-  .mobile-menu nav a:last-child {
-    border-bottom: none;
-  }
-}
-
-
-/* İLETİŞİM YÖNTEMLERİ */
-
-.contact-description {
-  max-width: 650px;
-  color: #69796e;
-  font-size: 15px;
-  line-height: 1.9;
-  margin-bottom: 40px;
-}
-
-.contact-methods {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.contact-method {
-  display: flex;
-  flex-direction: column;
-  padding: 32px;
-  background: #f8f6f1;
-  border: 1px solid #e1e7df;
-  color: #293b34;
-  text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
-  min-width: 0;
-}
-
-.contact-method:hover {
-  border-color: #86a18d;
-  transform: translateY(-3px);
-}
-
-.contact-number {
-  color: #779681;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
-
-.contact-method h3 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: normal;
-  margin: 30px 0 15px;
-}
-
-.contact-method p {
-  color: #69796e;
-  font-size: 14px;
-  line-height: 1.8;
-  flex: 1;
-}
-
-.contact-method-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  border-top: 1px solid #dce4d9;
-  padding-top: 20px;
-  color: #355b4b;
-  font-size: 13px;
-}
-
-.contact-method-footer strong {
-  overflow-wrap: anywhere;
-}
-
-.contact-method-footer span {
-  font-size: 20px;
-}
-
-@media (max-width: 900px) {
   .contact-methods {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .contact-method {
-    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: #f8f6f1;
+    border: 1px solid #e1e7df;
+    color: #293b34;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+    min-width: 0;
+  }
+
+  .contact-method:hover {
+    border-color: #86a18d;
+    transform: translateY(-3px);
+  }
+
+  .contact-number {
+    color: #779681;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
   }
 
   .contact-method h3 {
-    margin-top: 20px;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin: 30px 0 15px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .contact-method {
-    transition: none;
+  .contact-method p {
+    color: #69796e;
+    font-size: 14px;
+    line-height: 1.8;
+    flex: 1;
   }
-}
 
+  .contact-method-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    border-top: 1px solid #dce4d9;
+    padding-top: 20px;
+    color: #355b4b;
+    font-size: 13px;
+  }
+
+  .contact-method-footer strong {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-method-footer span {
+    font-size: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .contact-methods {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-method {
+      padding: 26px;
+    }
+
+    .contact-method h3 {
+      margin-top: 20px;
+    }
+
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-method {
+      transition: none;
+    }
+
+  }
+
+  .service-card {
+    position: relative;
+  }
+
+  .service-card h3 a {
+    text-decoration: none;
+  }
+
+  .service-card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .service-card:hover h3 a {
+    color: #426a59;
+  }
 </style>

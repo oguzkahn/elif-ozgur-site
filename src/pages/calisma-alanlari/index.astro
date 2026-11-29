@@ -1,33 +1,17 @@
 
 ---
-import SEOHead from "../components/SEOHead.astro";
+import SEOHead from "../../components/SEOHead.astro";
 
-import Header from "../components/Header.astro";
+import Header from "../../components/Header.astro";
 
-import GorusmeSecenekleri from "../components/GorusmeSecenekleri.astro";
+import GorusmeSecenekleri from "../../components/GorusmeSecenekleri.astro";
 
-import Footer from "../components/Footer.astro";
+import Footer from "../../components/Footer.astro";
 
-import seo from "../data/seo.json";
+import seo from "../../data/seo.json";
 
 
-const alanDosyalari = import.meta.glob(
-  "../data/calisma-alanlari/*.json",
-  {
-    eager: true,
-    import: "default"
-  }
-);
-
-const alanlar = Object.values(alanDosyalari)
-  .filter((alan) =>
-    alan &&
-    alan.baslik &&
-    alan.yayinda !== false
-  )
-  .sort((a, b) =>
-    Number(a.sira ?? 999) - Number(b.sira ?? 999)
-  );
+import { calismaAlanlari as alanlar } from "../../data/calismaAlanlari.js";
 
 ---
 
@@ -67,13 +51,18 @@ const alanlar = Object.values(alanDosyalari)
         <div class="container">
           <div class="service-grid">
             
-{alanlar.map((alan, index) => (
+{alanlar.map((alan) => (
   <article class="service-card">
-    <span class="number">
-      {String(index + 1).padStart(2, "0")}
-    </span>
-    <h2>{alan.baslik}</h2>
+    <span class="number">{alan.no}</span>
+    <h2>
+      {alan.url ? <a href={alan.url}>{alan.baslik}</a> : alan.baslik}
+    </h2>
     <p>{alan.aciklama}</p>
+    {alan.url && (
+      <a class="more" href={alan.url} aria-hidden="true" tabindex="-1">
+        Ayrıntılı bilgi →
+      </a>
+    )}
     <span class="line"></span>
   </article>
 ))}
@@ -104,7 +93,9 @@ const alanlar = Object.values(alanDosyalari)
 </html>
 
 <style>
-  :global(*) { box-sizing: border-box; }
+  :global(*) {
+    box-sizing: border-box;
+  }
 
   :global(body) {
     margin: 0;
@@ -113,60 +104,15 @@ const alanlar = Object.values(alanDosyalari)
     font-family: Arial, Helvetica, sans-serif;
   }
 
-  :global(a) { color: inherit; }
+  :global(a) {
+    color: inherit;
+  }
 
   .container {
     max-width: 1160px;
     margin: auto;
     padding: 0 28px;
   }
-
-  .header {
-    background: #f8f6f1;
-    border-bottom: 1px solid #e8e6df;
-    position: relative;
-    z-index: 10;
-  }
-
-  .header-inner {
-    min-height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-  }
-
-  .brand img {
-    display: block;
-    width: auto;
-    max-width: 220px;
-    height: 64px;
-    object-fit: contain;
-  }
-
-  .desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-
-  .desktop-nav a {
-    font-size: 13px;
-    text-decoration: none;
-  }
-
-  .desktop-nav a:hover,
-  .desktop-nav a[aria-current="page"] {
-    color: #648a77;
-  }
-
-  .contact-link {
-    padding: 13px 20px;
-    border: 1px solid #426a59;
-    border-radius: 4px;
-  }
-
-  .mobile-menu { display: none; }
 
   .page-heading {
     background: #eaece4;
@@ -180,7 +126,8 @@ const alanlar = Object.values(alanDosyalari)
     color: #72917e;
   }
 
-  h1, h2 {
+  h1,
+  h2 {
     font-family: Georgia, "Times New Roman", serif;
     font-weight: normal;
   }
@@ -191,7 +138,9 @@ const alanlar = Object.values(alanDosyalari)
     margin: 24px 0;
   }
 
-  h1 span { color: #86a590; }
+  h1 span {
+    color: #86a590;
+  }
 
   .page-heading p {
     max-width: 600px;
@@ -200,7 +149,9 @@ const alanlar = Object.values(alanDosyalari)
     color: #68776c;
   }
 
-  .services { padding: 100px 0; }
+  .services {
+    padding: 100px 0;
+  }
 
   .service-grid {
     display: grid;
@@ -256,7 +207,9 @@ const alanlar = Object.values(alanDosyalari)
     gap: 30px;
   }
 
-  .contact-section .eyebrow { color: #c5d8ca; }
+  .contact-section .eyebrow {
+    color: #c5d8ca;
+  }
 
   .contact-section h2 {
     font-size: clamp(30px, 4vw, 48px);
@@ -282,79 +235,67 @@ const alanlar = Object.values(alanDosyalari)
     white-space: nowrap;
   }
 
-  footer {
-    background: #eaece4;
-    padding: 30px 0;
-  }
-
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    color: #758177;
-    font-size: 12px;
-  }
-
   @media (max-width: 850px) {
-    .desktop-nav { display: none; }
-
-    .mobile-menu { display: block; }
-
-    .mobile-menu summary {
-      cursor: pointer;
-      list-style: none;
-      font-size: 14px;
-      color: #355b4b;
+    .service-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
-
-    .mobile-menu summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .mobile-menu nav {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #f8f6f1;
-      display: flex;
-      flex-direction: column;
-      padding: 20px 28px;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
-    }
-
-    .mobile-menu nav a {
-      text-decoration: none;
-      padding: 13px 0;
-      border-bottom: 1px solid #e5e7e0;
-    }
-
-    .service-grid { grid-template-columns: repeat(2, 1fr); }
 
     .contact-inner {
       flex-direction: column;
       align-items: flex-start;
     }
+
+  }
+  @media (max-width: 560px) {
+    .container {
+      padding: 0 20px;
+    }
+
+    .page-heading {
+      padding: 65px 0;
+    }
+
+    .services {
+      padding: 65px 0;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      min-height: 240px;
+    }
+
+    .number {
+      margin-bottom: 30px;
+    }
+
   }
 
-  @media (max-width: 560px) {
-    .container { padding: 0 20px; }
+  .service-card h2 a {
+    text-decoration: none;
+  }
 
-    .page-heading { padding: 65px 0; }
+  .service-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
 
-    .services { padding: 65px 0; }
+  .service-card {
+    position: relative;
+  }
 
-    .service-grid { grid-template-columns: 1fr; }
+  .service-card:hover h2 a {
+    color: #426a59;
+  }
 
-    .service-card { min-height: 240px; }
-
-    .number { margin-bottom: 30px; }
-
-    .footer-inner { flex-direction: column; }
-
-    .brand img {
-      max-width: 175px;
-      height: 56px;
-    }
+  .more {
+    color: #355b4b;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 6px;
   }
 </style>

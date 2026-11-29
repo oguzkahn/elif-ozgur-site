@@ -1,6 +1,15 @@
 {
   "baslik": "Ebeveyn Danışmanlığı",
-  "aciklama": "Ebeveynlerin çocuklarının gelişim süreçlerini, ihtiyaçlarını anlamalarına ve aile içi iletişimi desteklemeye yönelik görüşmeler.",
   "sira": 2,
-  "yayinda": true
+  "yayinda": true,
+  "aciklama": "Ebeveynlerin çocuklarının gelişim süreçlerini, ihtiyaçlarını anlamalarına ve aile içi iletişimi desteklemeye yönelik görüşmeler.",
+  "seoBaslik": "Ebeveyn Danışmanlığı Sakarya Serdivan | Elif Özgür Önal",
+  "seoAciklama": "Çocuğunuzun gelişimini, duygularını ve davranışlarını anlamanıza yardımcı olan ebeveyn danışmanlığı görüşmeleri. Sakarya Serdivan'da yüz yüze ve online.",
+  "icerik": "Ebeveyn danışmanlığı, anne ve babaların çocuklarının gelişim dönemlerini, duygusal ihtiyaçlarını ve davranışlarını daha iyi anlamalarına destek olmayı amaçlayan görüşmelerdir.\n\n## Hangi konularda başvurulabilir?\n\nUyku, yeme ve tuvalet alışkanlıkları, öfke ve sınır koyma, kardeş ilişkileri, okula uyum, ekran kullanımı, boşanma ya da kayıp gibi aile içi değişimler ve ebeveyn-çocuk iletişimi bu görüşmelerde sık ele alınan konular arasındadır.\n\n## Görüşmeler nasıl ilerler?\n\nGörüşmeler yalnızca ebeveynlerle yapılabileceği gibi, çocuğun ya da ergenin bireysel terapi sürecine eşlik eden düzenli görüşmeler şeklinde de planlanabilir. Amaç, aile içinde çocuğun ihtiyaçlarına uygun bir yaklaşım geliştirmek ve ebeveynlerin kendi kaynaklarını güçlendirmektir.\n\nBu alandaki çalışmalar; travma bilgili ebeveynlik, pozitif disiplin, filial terapi ve çocuk-ergen terapisinde ebeveynleri sürece dahil etme konularında alınan eğitimlerle desteklenmektedir.",
+  "sss": [
+    {
+      "soru": "Ebeveyn danışmanlığına çocuğumla birlikte mi gelmeliyim?",
+      "cevap": "Gerekli değildir. İlk görüşmeler çoğunlukla yalnızca ebeveynlerle yapılır; çocuğun görüşmelere katılıp katılmayacağı ihtiyaca göre birlikte değerlendirilir."
+    }
+  ]
 }
